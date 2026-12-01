@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Распознавание одежды — Fashion-MNIST</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <h1>Распознавание предметов одежды</h1>
+    </header>
+
+    <section class="card">
+      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Выбрать или перетащить фото">
+        <input id="file-input" type="file" accept="image/png,image/jpeg,image/webp,image/bmp,image/gif" hidden />
+        <p class="dropzone-main">Перетащите файл сюда, вставьте из буфера (Ctrl+V) или нажмите для выбора</p>
+        <p class="dropzone-sub">Поддерживаются PNG, JPG, WEBP, BMP до 10 МБ</p>
+      </div>
+
+      <div class="options-row">
+        <label class="option">
+          <span>Фон изображения</span>
+          <select id="invert-select">
+            <option value="auto" selected>Авто (определять по краям)</option>
+            <option value="invert">Светлый фон (инвертировать)</option>
+            <option value="no_invert">Тёмный фон (без инверсии)</option>
+          </select>
+        </label>
+
+        <label class="option">
+          <span>Приведение к 28×28</span>
+          <select id="fit-select">
+            <option value="smart" selected>Обрезать края и центрировать</option>
+            <option value="pad">Вписать с полями</option>
+            <option value="stretch">Растянуть 28×28</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="error-box" class="error-box" role="alert" hidden></div>
+    </section>
+
+    <section id="result-card" class="card" hidden>
+      <div class="result-top">
+        <div>
+          <div class="result-caption">Результат распознавания</div>
+          <h2 id="pred-title" class="pred-title"></h2>
+          <div id="pred-meta" class="pred-meta"></div>
+        </div>
+        <div id="pred-percent" class="pred-percent"></div>
+      </div>
+
+      <div class="images-row">
+        <div class="image-box">
+          <div class="image-label">Загруженное фото</div>
+          <div class="image-frame">
+            <img id="orig-img" alt="Загруженное изображение" />
+          </div>
+          <div id="orig-info" class="image-info"></div>
+        </div>
+
+        <div class="image-box">
+          <div class="image-label">Вход нейросети (28×28)</div>
+          <div class="image-frame image-frame--dark">
+            <img id="tensor-img" class="pixelated" alt="Изображение 28 на 28 на входе модели" />
+          </div>
+          <div id="prep-info" class="image-info"></div>
+        </div>
+      </div>
+
+      <h3 class="probs-title">Вероятности по всем 10 классам</h3>
+      <div id="probs-list" class="probs-list"></div>
+    </section>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
